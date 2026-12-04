@@ -1,4 +1,4 @@
-# Instalación por separado. Dentro de REPEAT-ONE se usa el docker-compose.yml de REPEAT-ONE.
+# Instalación por separado. Dentro de tumtumpa se usa el docker-compose.yml de tumtumpa.
 services:
   lastfm-explorer:
     build: .
@@ -21,17 +21,17 @@ services:
       - "${PUERTO:-8771}:5000"
     labels:
       ofelia.enabled: "true"
-      repeat-one.ofelia: "lastfm_explorer"
+      tumtumpa.ofelia: "lastfm_explorer"
       ofelia.job-exec.lastfm-explorer-enrich.schedule: "0 10 0 * * *"
       ofelia.job-exec.lastfm-explorer-enrich.command: "nice -n 19 ionice -c 3 python3 enrich_albums.py"
 
   # Ofelia lanza los trabajos programados de las etiquetas ofelia.job-exec.* de arriba
-  # (los mismos horarios que en REPEAT-ONE). Solo ve los contenedores de este repo.
+  # (los mismos horarios que en tumtumpa). Solo ve los contenedores de este repo.
   # Si no quieres actualizaciones automáticas: docker compose stop ofelia
   ofelia:
     image: mcuadros/ofelia:latest
     restart: unless-stopped
-    command: daemon --docker --docker-filter=label=repeat-one.ofelia=lastfm_explorer
+    command: daemon --docker --docker-filter=label=tumtumpa.ofelia=lastfm_explorer
     environment:
       - TZ=${TZ:-Europe/Madrid}
     volumes:

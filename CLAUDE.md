@@ -8,7 +8,7 @@ Servicio de solo lectura (más un job de enriquecimiento). No genera ni
 modifica `lastfm_stats.db`; solo lo lee.
 
 - `db.py` — conexiones a las 3 bases: `lastfm_stats.db` (viva, compartida,
-  rellenada por el servicio `lastfm-scrobbles` de repeat-one),
+  rellenada por el servicio `scrobbles` de tumtumpa),
   `musica_local.sqlite` (biblioteca local de music-fuzzy, misma que usa
   `sellos-discograficos`) y `explorer.db` (caché propia de este servicio).
 - `normalize.py` — normalización (minúsculas + sin acentos) compartida

@@ -331,7 +331,7 @@ tr:hover td { background: var(--surface-2); }
 </style>
 </head>
 <body>
-<h1>Explorador de Escuchas — REPEAT-ONE</h1>
+<h1>Explorador de Escuchas — tumtumpa</h1>
 <div class="filters">
     <div><label>Escuchado desde</label><input type="date" id="f_listened_from"></div>
     <div><label>Escuchado hasta</label><input type="date" id="f_listened_to"></div>
