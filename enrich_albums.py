@@ -23,6 +23,8 @@ import time
 from datetime import datetime, timedelta, timezone
 
 import musicbrainzngs
+musicbrainzngs.set_hostname(os.environ.get("MB_PROXY", "127.0.0.1:8800"), use_https=False)  # mb_proxy
+musicbrainzngs.set_rate_limit(False)  # el ritmo lo pone mb_proxy
 
 from db import get_lastfm_conn, get_musica_local_conn, get_explorer_conn, init_explorer_db
 from normalize import normalize
