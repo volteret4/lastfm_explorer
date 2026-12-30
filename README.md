@@ -1,8 +1,18 @@
 # lastfm_explorer
 
 Web para explorar el historial de escuchas de Last.fm/ListenBrainz de
-[tumtumpa](https://github.com/volteret4/tumtumpa), con filtros por fecha
+[tumtumpa](https://github.com/volteret4/tumtumpa-web), con filtros por fecha
 de escucha, fecha de lanzamiento, género, artista, disco, canción y sello.
+
+**[Instalación](#instalación)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/lastfm_explorer/)
+
+## Uso
+
+Abre la web y combina los filtros: fecha de escucha, fecha de lanzamiento, género, artista, disco, canción y sello. La primera vez, lanza el enriquecimiento completo para tener sello, fecha y género de todos los discos:
+
+```bash
+docker compose exec lastfm-explorer python3 enrich_albums.py --full
+```
 
 ## Fuentes de datos
 
@@ -47,10 +57,10 @@ pip install -r requirements.txt
 LASTFM_DB=./lastfm_stats.db MUSICA_LOCAL_DB=./musica_local.sqlite python3 server.py
 ```
 
-## Instalación con Docker Compose
+## Instalación
 
 ```bash
-cp .env.example .env
+git clone https://github.com/volteret4/lastfm_explorer.git && cd lastfm_explorer && cp .env.example .env
 ```
 
 Rellena `.env` (credenciales y carpetas de tu equipo) y arranca:
@@ -58,6 +68,8 @@ Rellena `.env` (credenciales y carpetas de tu equipo) y arranca:
 ```bash
 docker compose up -d --build
 ```
+
+Se abre en <http://localhost:8771>.
 
 Los datos que genera (bases, cachés) se quedan en esta misma carpeta, fuera de git.
 
